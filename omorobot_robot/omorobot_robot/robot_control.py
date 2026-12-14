@@ -2,10 +2,10 @@ import os
 import math
 import rclpy
 from rclpy.node import Node
-from .packet_handler import *
+from .packet_handler import PacketHandler
 from nav_msgs.msg import Odometry
 from tf2_ros import TransformBroadcaster
-from sensor_msgs.msg import Imu, JointState
+from sensor_msgs.msg import JointState
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from geometry_msgs.msg import TransformStamped, Twist, Pose
 

@@ -118,7 +118,9 @@ def grid_to_gray(data, width, height, trinary=True, free_thresh=0.25, occupied_t
         gray[known & (grid >= occupied_thresh * 100.0)] = GRAY_OCCUPIED
     else:
         # probabilities of a map in the making, brightened to tell free from occupied
-        shade = np.rint((1.0 - (grid.astype(np.float32) / 100.0) ** 2.2) * GRAY_FREE).astype(np.uint8)
+        # unknown cells (-1) are clipped: a negative base to a fractional power is nan, they are not used anyway
+        probability = np.clip(grid, 0, 100).astype(np.float32) / 100.0
+        shade = np.rint((1.0 - probability ** 2.2) * GRAY_FREE).astype(np.uint8)
         shade[shade == GRAY_UNKNOWN] = GRAY_UNKNOWN + 1
         gray[known] = shade[known]
     return np.flipud(gray)
