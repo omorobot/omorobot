@@ -17,7 +17,7 @@ Wants=network-online.target
 Environment=LIDAR_MODEL=TMINIPRO
 Environment=MOTOR_MODEL=NEW
 Environment=ROBOT_MODEL=R2MINI
-ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source %h/ros2_ws/install/setup.bash && exec ros2 launch omorobot_web web_launch.py'
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source %h/ros2_ws/install/setup.bash && exec ros2 launch omorobot_web web_launch.py'
 KillSignal=SIGINT
 TimeoutStopSec=20
 Restart=on-failure
