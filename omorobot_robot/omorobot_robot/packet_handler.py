@@ -31,7 +31,7 @@ class PacketHandler:
         try:
             if self.ser.is_open:
                 self.ser.close()
-        except Exception as e:
+        except Exception:
             pass
         while not self.ser.is_open:
             try:
@@ -55,7 +55,7 @@ class PacketHandler:
         try:
             self.write_data('$cPEEN,0')
         except Exception as e:
-            self.print('Error while disabling periodic info: {e}')
+            self.print(f'Error while disabling periodic info: {e}')
         finally:
             if self.ser.is_open:
                 self.ser.close()
